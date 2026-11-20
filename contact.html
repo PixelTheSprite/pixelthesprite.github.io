@@ -7,46 +7,64 @@
   <meta name="description" content="Where to find Mike online.">
   <meta name="author" content="Mike">
   <link rel="canonical" href="https://pixelthesprite.github.io/contact.html">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
   <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/desktop.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- Toolbar: the same on every page; aria-current marks the page you're on. -->
+  <!-- Header: the same on every page; aria-current marks the page you're on. -->
   <header class="site-header">
     <nav class="nav" aria-label="Main">
-      <a class="brand" href="./">Mike's Portfolio</a>
+      <a class="brand" href="./">
+        <canvas class="globe" data-globe width="22" height="22" aria-hidden="true"></canvas>
+        <span class="brand-name">Mike's Portfolio</span>
+      </a>
       <ul class="nav-links">
-        <li><a href="about.html">About</a></li>
-        <li><a href="projects.html">Projects</a></li>
-        <li><a href="contact.html" aria-current="page">Contact</a></li>
+        <li><a class="btn" href="about.html">About</a></li>
+        <li><a class="btn" href="blog.html">Blog</a></li>
+        <li><a class="btn" href="projects.html">Projects</a></li>
+        <li><a class="btn" href="contact.html" aria-current="page">Contact</a></li>
       </ul>
     </nav>
   </header>
 
   <main id="main">
-    <section class="card">
-      <p class="eyebrow">Contact</p>
-      <h1>Get in touch</h1>
-      <p class="lead">The best places to find me online.</p>
+    <section class="window">
+      <div class="title-bar">
+        <span class="title-bar-text">contact.exe</span>
+        <span class="title-bar-controls" aria-hidden="true"><span class="tb-min"></span><span class="tb-max"></span><span class="tb-close"></span></span>
+      </div>
+      <div class="window-body">
+        <h1>Get in touch</h1>
+        <p class="lead">The best places to find me online.</p>
 
-      <!-- To add a link, copy one <li> block. -->
-      <ul class="contact-list">
-        <li><a href="https://github.com/PixelTheSprite">GitHub <span>@PixelTheSprite →</span></a></li>
-      </ul>
+        <!-- To add a link, copy one <li> block. -->
+        <ul class="contact-list">
+          <li><a class="btn" href="https://github.com/PixelTheSprite"><svg viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#000" d="M2 1h1v1h-1zM12 1h1v1h-1zM2 2h2v1h-2zM11 2h2v1h-2zM2 3h3v1h-3zM10 3h3v1h-3zM2 4h11v1h-11zM1 5h13v1h-13zM1 6h13v1h-13zM1 7h3v1h-3zM6 7h3v1h-3zM11 7h3v1h-3zM1 8h3v1h-3zM6 8h3v1h-3zM11 8h3v1h-3zM1 9h13v1h-13zM2 10h11v1h-11zM3 11h9v1h-9zM4 12h2v1h-2zM9 12h2v1h-2zM4 13h2v1h-2zM9 13h2v1h-2zM3 14h2v1h-2zM10 14h2v1h-2z"/></svg>GitHub <span class="handle">@PixelTheSprite &rarr;</span></a></li>
+          <li><a class="btn" href="https://www.linkedin.com/in/michael-youngdahl/"><svg viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#0a66c2" d="M1 1h14v1h-14zM1 2h14v1h-14zM1 3h2v1h-2zM5 3h10v1h-10zM1 4h2v1h-2zM5 4h10v1h-10zM1 5h14v1h-14zM1 6h2v1h-2zM5 6h2v1h-2zM12 6h3v1h-3zM1 7h2v1h-2zM5 7h2v1h-2zM13 7h2v1h-2zM1 8h2v1h-2zM5 8h2v1h-2zM9 8h2v1h-2zM13 8h2v1h-2zM1 9h2v1h-2zM5 9h2v1h-2zM9 9h2v1h-2zM13 9h2v1h-2zM1 10h2v1h-2zM5 10h2v1h-2zM9 10h2v1h-2zM13 10h2v1h-2zM1 11h2v1h-2zM5 11h2v1h-2zM9 11h2v1h-2zM13 11h2v1h-2zM1 12h2v1h-2zM5 12h2v1h-2zM9 12h2v1h-2zM13 12h2v1h-2zM1 13h14v1h-14zM1 14h14v1h-14z"/><path fill="#fff" d="M3 3h2v1h-2zM3 4h2v1h-2zM3 6h2v1h-2zM7 6h5v1h-5zM3 7h2v1h-2zM7 7h6v1h-6zM3 8h2v1h-2zM7 8h2v1h-2zM11 8h2v1h-2zM3 9h2v1h-2zM7 9h2v1h-2zM11 9h2v1h-2zM3 10h2v1h-2zM7 10h2v1h-2zM11 10h2v1h-2zM3 11h2v1h-2zM7 11h2v1h-2zM11 11h2v1h-2zM3 12h2v1h-2zM7 12h2v1h-2zM11 12h2v1h-2z"/></svg>LinkedIn <span class="handle">Connect &rarr;</span></a></li>
+        </ul>
+      </div>
     </section>
   </main>
 
-  <!-- Footer: the same on every page. -->
-  <footer class="site-footer">
-    <p>© 2026 Mike · Background photo by
-      <a href="https://unsplash.com/@abyanathif?utm_source=pixelthesprite&amp;utm_medium=referral">Abyan Athif</a> on
-      <a href="https://unsplash.com/photos/the-water-is-reflecting-the-sunlight-on-the-sand-K0U0eSAjFGU?utm_source=pixelthesprite&amp;utm_medium=referral">Unsplash</a>
-      · Hosted on GitHub Pages</p>
+  <!-- Footer (taskbar): the same on every page. -->
+  <footer class="taskbar">
+    <div class="taskbar-inner">
+      <p>&copy; 2026 Mike</p>
+      <ul class="tray">
+        <li><a class="btn" href="https://github.com/PixelTheSprite"><svg viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#000" d="M2 1h1v1h-1zM12 1h1v1h-1zM2 2h2v1h-2zM11 2h2v1h-2zM2 3h3v1h-3zM10 3h3v1h-3zM2 4h11v1h-11zM1 5h13v1h-13zM1 6h13v1h-13zM1 7h3v1h-3zM6 7h3v1h-3zM11 7h3v1h-3zM1 8h3v1h-3zM6 8h3v1h-3zM11 8h3v1h-3zM1 9h13v1h-13zM2 10h11v1h-11zM3 11h9v1h-9zM4 12h2v1h-2zM9 12h2v1h-2zM4 13h2v1h-2zM9 13h2v1h-2zM3 14h2v1h-2zM10 14h2v1h-2z"/></svg>GitHub</a></li>
+        <li><a class="btn" href="https://www.linkedin.com/in/michael-youngdahl/"><svg viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#0a66c2" d="M1 1h14v1h-14zM1 2h14v1h-14zM1 3h2v1h-2zM5 3h10v1h-10zM1 4h2v1h-2zM5 4h10v1h-10zM1 5h14v1h-14zM1 6h2v1h-2zM5 6h2v1h-2zM12 6h3v1h-3zM1 7h2v1h-2zM5 7h2v1h-2zM13 7h2v1h-2zM1 8h2v1h-2zM5 8h2v1h-2zM9 8h2v1h-2zM13 8h2v1h-2zM1 9h2v1h-2zM5 9h2v1h-2zM9 9h2v1h-2zM13 9h2v1h-2zM1 10h2v1h-2zM5 10h2v1h-2zM9 10h2v1h-2zM13 10h2v1h-2zM1 11h2v1h-2zM5 11h2v1h-2zM9 11h2v1h-2zM13 11h2v1h-2zM1 12h2v1h-2zM5 12h2v1h-2zM9 12h2v1h-2zM13 12h2v1h-2zM1 13h14v1h-14zM1 14h14v1h-14z"/><path fill="#fff" d="M3 3h2v1h-2zM3 4h2v1h-2zM3 6h2v1h-2zM7 6h5v1h-5zM3 7h2v1h-2zM7 7h6v1h-6zM3 8h2v1h-2zM7 8h2v1h-2zM11 8h2v1h-2zM3 9h2v1h-2zM7 9h2v1h-2zM11 9h2v1h-2zM3 10h2v1h-2zM7 10h2v1h-2zM11 10h2v1h-2zM3 11h2v1h-2zM7 11h2v1h-2zM11 11h2v1h-2zM3 12h2v1h-2zM7 12h2v1h-2zM11 12h2v1h-2z"/></svg>LinkedIn</a></li>
+        <li class="clock" data-clock hidden></li>
+      </ul>
+    </div>
   </footer>
 </body>
 </html>

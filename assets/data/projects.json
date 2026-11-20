@@ -1,0 +1,24 @@
+[
+  {
+    "name": "Extracorporeal Games",
+    "description": "Flash game throwbacks, original arcade experiments, and other miscellaneous projects.",
+    "status": "live",
+    "ai": true,
+    "link": "https://pixelthesprite.github.io/extracorporeal-games/",
+    "linkLabel": "Play"
+  },
+  {
+    "name": "Media Literacy Training",
+    "description": "Learn to identify logical fallacies in everyday media and conversations.",
+    "status": "live",
+    "ai": true,
+    "link": "https://pixelthesprite.github.io/aero-arena/",
+    "linkLabel": "Try Now"
+  },
+  {
+    "name": "Home Visualization Tool",
+    "description": "I don't know if this one will lend itself well to being hosted on GitHub Pages.",
+    "status": "soon",
+    "ai": true
+  }
+]

@@ -8,6 +8,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch: # allows a manual run from the Actions tab
+  schedule:
+    - cron: '0 13 * * *' # daily, so new Substack posts show up without a push
 
 permissions:
   contents: read
@@ -28,6 +30,12 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
+      # Refreshes assets/data/posts.json from the Substack feed (address is in blog.html).
+      # If Substack can't be reached, the site still deploys with the posts already in the repo.
+      - name: Pull latest Substack posts
+        run: node scripts/fetch-substack.mjs
+        continue-on-error: true
+
       - name: Collect site files
         run: |
           mkdir -p _site
@@ -35,6 +43,7 @@ jobs:
             --exclude _site \
             --exclude '.git*' \
             --exclude .github \
+            --exclude scripts \
             --exclude README.md \
             --exclude ROADMAP.md
 

@@ -1,44 +1,61 @@
 /* ==========================================================================
-   Site styles. Colors and sizes are variables at the top; dark mode
-   overrides them automatically when the visitor's device is set to dark.
+   Site styles: a Windows 95/98-style desktop.
+   Colors, fonts and bevels are variables at the top. The period palette is
+   fixed, so there is no dark mode.
+
+   Building blocks:
+   .window      a beveled grey window with a navy .title-bar and a .window-body
+   .btn         a raised grey button (nav, footer, carousel)
+   .taskbar     the footer
    ========================================================================== */
 
 :root {
-  --page-bg: #cfe3e3;
-  --surface: #ffffff;
-  --surface-muted: #f3f5f7;
-  --text: #1d2329;
-  --text-muted: #5b6670;
-  --border: rgba(16, 24, 32, 0.1);
-  --accent: #0b6e8a;
-  --accent-hover: #095a71;
-  --accent-soft: rgba(11, 110, 138, 0.1);
-  --header-bg: rgba(255, 255, 255, 0.82);
-  --shadow: 0 1px 2px rgba(16, 24, 32, 0.06), 0 8px 28px rgba(16, 24, 32, 0.14);
-  --live: #1a7f4b;
-  --live-soft: rgba(26, 127, 75, 0.12);
-  --radius: 16px;
+  /* Desktop */
+  --desktop: #008080;
+  --desktop-dark: #006a6a;
+  --desktop-light: #2a9d9d;
+
+  /* Win95 chrome greys */
+  --chrome: #c0c0c0;
+  --chrome-light: #dfdfdf;
+  --chrome-shadow: #808080;
+  --chrome-dark: #0a0a0a;
+  --white: #ffffff;
+
+  /* Title bars */
+  --title: #000080;
+  --title-end: #1084d0;
+  --title-text: #ffffff;
+
+  /* Text */
+  --text: #000000;
+  --text-muted: #4a4a4a;
+  --link: #0000ee;
+  --link-visited: #551a8b;
+  --link-hover: #ee0000;
+  --live: #00a800;
+  --ai: #ff8c00;
+
+  /* Fonts: pixel headings, terminal accents, period body text, window chrome */
+  --font-pixel: "Press Start 2P", "Courier New", monospace;
+  --font-terminal: "VT323", "Courier New", monospace;
+  --font-body: "Times New Roman", Times, serif;
+  --font-chrome: Tahoma, Verdana, "Segoe UI", sans-serif;
+
+  /* Bevels (box-shadow, so they don't change layout) */
+  --raised:
+    inset -1px -1px var(--chrome-dark), inset 1px 1px var(--white),
+    inset -2px -2px var(--chrome-shadow), inset 2px 2px var(--chrome-light);
+  --sunken:
+    inset -1px -1px var(--white), inset 1px 1px var(--chrome-shadow),
+    inset -2px -2px var(--chrome-light), inset 2px 2px var(--chrome-dark);
+  --pressed:
+    inset -1px -1px var(--white), inset 1px 1px var(--chrome-dark),
+    inset -2px -2px var(--chrome-light), inset 2px 2px var(--chrome-shadow);
+
+  --tap: 44px;              /* every tap target is at least this big */
   --content-width: 880px;
   color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --page-bg: #10171a;
-    --surface: #1a2024;
-    --surface-muted: #232a2f;
-    --text: #e7ebee;
-    --text-muted: #9ba7b0;
-    --border: rgba(255, 255, 255, 0.1);
-    --accent: #5cc3dd;
-    --accent-hover: #86d5e8;
-    --accent-soft: rgba(92, 195, 221, 0.14);
-    --header-bg: rgba(20, 26, 30, 0.8);
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 28px rgba(0, 0, 0, 0.45);
-    --live: #5fd39a;
-    --live-soft: rgba(95, 211, 154, 0.14);
-    color-scheme: dark;
-  }
 }
 
 /* ---------- Base ---------- */
@@ -58,26 +75,13 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  font-size: 17px;
-  line-height: 1.65;
+  font-family: var(--font-body);
+  font-size: 19px;
+  line-height: 1.55;
   color: var(--text);
-  /* Tiled background photo by Abyan Athif on Unsplash (credited in the footer) */
-  background:
-    url('https://images.unsplash.com/photo-1568191009535-7d8b407d389a?auto=format&fit=crop&w=600&q=70') repeat fixed,
-    var(--page-bg);
-  background-size: 400px auto, auto;
-}
-
-@media (prefers-color-scheme: dark) {
-  /* Dim the background photo so the dark cards don't glare against it */
-  body {
-    background:
-      linear-gradient(rgba(10, 14, 16, 0.72), rgba(10, 14, 16, 0.72)) fixed,
-      url('https://images.unsplash.com/photo-1568191009535-7d8b407d389a?auto=format&fit=crop&w=600&q=70') repeat fixed,
-      var(--page-bg);
-    background-size: auto, 400px auto, auto;
-  }
+  /* Teal desktop with a tile of pixel sparkles */
+  background-color: var(--desktop);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' shape-rendering='crispEdges'%3E%3Cg fill='%232a9d9d'%3E%3Cpath d='M18 12h2v8h-2zM15 15h8v2h-8z'/%3E%3Cpath d='M78 66h2v8h-2zM75 69h8v2h-8z'/%3E%3C/g%3E%3Cg fill='%23006a6a'%3E%3Cpath d='M52 34h2v2h-2zM100 18h2v2h-2zM30 88h2v2h-2zM106 102h2v2h-2zM64 110h2v2h-2z'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 img {
@@ -85,45 +89,79 @@ img {
 }
 
 a {
-  color: var(--accent);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
+  color: var(--link);
+}
+
+a:visited {
+  color: var(--link-visited);
 }
 
 a:hover {
-  color: var(--accent-hover);
+  color: var(--link-hover);
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px dotted var(--text);
   outline-offset: 2px;
-  border-radius: 4px;
 }
 
 h1, h2, h3 {
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  margin: 0 0 0.5em;
+  margin: 0 0 0.7em;
+  color: var(--title);
 }
 
 h1 {
-  font-size: clamp(1.9rem, 4vw + 1rem, 2.6rem);
-  font-weight: 800;
+  font-family: var(--font-pixel);
+  font-weight: 400;
+  font-size: clamp(16px, 2.2vw + 9px, 22px);
+  line-height: 1.5;
 }
 
 h2 {
-  font-size: 1.45rem;
-  font-weight: 700;
+  font-family: var(--font-pixel);
+  font-weight: 400;
+  font-size: clamp(13px, 1vw + 9px, 15px);
+  line-height: 1.6;
+  margin-top: 1.4em;
+}
+
+h2:first-child {
+  margin-top: 0;
 }
 
 h3 {
-  font-size: 1.1rem;
-  font-weight: 700;
+  font-family: var(--font-chrome);
+  font-size: 17px;
+  line-height: 1.3;
+  margin-bottom: 0.4em;
 }
 
 p {
   margin: 0 0 1em;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+.lead {
+  font-family: var(--font-terminal);
+  font-size: 26px;
+  line-height: 1.2;
+  color: var(--title);
+}
+
+.muted {
+  color: var(--text-muted);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 .skip-link {
@@ -135,45 +173,110 @@ p {
   left: 16px;
   top: 12px;
   z-index: 100;
-  padding: 8px 14px;
-  background: var(--surface);
-  border-radius: 8px;
+  padding: 10px 14px;
+  font-family: var(--font-chrome);
+  color: var(--text);
+  background: var(--chrome);
+  box-shadow: var(--raised);
 }
 
-/* ---------- Toolbar ---------- */
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: var(--tap);
+  min-height: var(--tap);
+  padding: 0 14px;
+  border: 0;
+  background: var(--chrome);
+  box-shadow: var(--raised);
+  font-family: var(--font-chrome);
+  font-size: 14px;
+  color: var(--text);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn:visited,
+.btn:hover {
+  color: var(--text);
+}
+
+.btn:active,
+.btn[aria-current="page"] {
+  box-shadow: var(--pressed);
+  /* Win95 nudges a pressed button's label down and right by a pixel */
+  padding: 1px 13px 0 15px;
+}
+
+.btn[aria-current="page"] {
+  font-weight: 700;
+  /* The classic checkered "latched" fill */
+  background:
+    repeating-conic-gradient(var(--white) 0% 25%, var(--chrome) 0% 50%) 0 0 / 2px 2px;
+}
+
+.btn:focus-visible {
+  outline: 1px dotted var(--text);
+  outline-offset: -5px;
+}
+
+.btn svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+/* ---------- Header ---------- */
 
 .site-header {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: var(--header-bg);
-  -webkit-backdrop-filter: saturate(160%) blur(14px);
-  backdrop-filter: saturate(160%) blur(14px);
-  border-bottom: 1px solid var(--border);
+  background: var(--chrome);
+  box-shadow: var(--raised), 0 2px 0 rgba(0, 0, 0, 0.25);
 }
 
 .nav {
   max-width: var(--content-width);
   margin: 0 auto;
-  padding: 0 16px;
-  min-height: 60px;
+  padding: 6px 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px 16px;
+  gap: 6px 12px;
   flex-wrap: wrap;
 }
 
 .brand {
-  font-weight: 800;
-  font-size: 1.05rem;
-  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--tap);
   color: var(--text);
   text-decoration: none;
 }
 
+.brand:visited,
 .brand:hover {
-  color: var(--accent);
+  color: var(--text);
+}
+
+.brand-name {
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.globe {
+  display: block;
+  width: 44px;
+  height: 44px;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
 }
 
 .nav-links {
@@ -184,46 +287,50 @@ p {
   list-style: none;
 }
 
-.nav-links a {
-  display: block;
-  padding: 6px 12px;
-  border-radius: 999px;
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--text-muted);
-  text-decoration: none;
-  transition: background-color 0.15s, color 0.15s;
+/* Phones: the globe stands alone so the four buttons fit on one row. */
+@media (max-width: 600px) {
+  .brand-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
 }
 
-.nav-links a:hover {
-  color: var(--text);
-  background: var(--surface-muted);
-}
-
-.nav-links a[aria-current="page"] {
-  color: var(--accent);
-  background: var(--accent-soft);
-}
-
-/* Phones: tighter spacing so the toolbar fits on one row. On very narrow
-   screens it wraps to two rows, and the padding keeps that looking deliberate. */
-@media (max-width: 480px) {
+@media (max-width: 420px) {
   .nav {
-    padding: 8px 12px;
-    gap: 4px 8px;
+    gap: 6px;
   }
 
-  .brand {
-    font-size: 0.98rem;
+  .nav-links .btn {
+    padding: 0 9px;
+    font-size: 13px;
+  }
+
+  .nav-links .btn:active,
+  .nav-links .btn[aria-current="page"] {
+    padding: 1px 8px 0 10px;
+  }
+}
+
+@media (max-width: 360px) {
+  .nav {
+    padding: 6px 12px;
   }
 
   .nav-links {
-    gap: 0;
+    gap: 2px;
   }
 
-  .nav-links a {
-    padding: 6px 9px;
-    font-size: 0.9rem;
+  .nav-links .btn {
+    padding: 0 4px;
+  }
+
+  .nav-links .btn:active,
+  .nav-links .btn[aria-current="page"] {
+    padding: 1px 3px 0 5px;
   }
 }
 
@@ -234,34 +341,94 @@ main {
   width: 100%;
   max-width: var(--content-width);
   margin: 0 auto;
-  padding: 40px 16px 24px;
+  padding: 32px 16px 32px;
 }
 
-.card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: clamp(22px, 4vw, 40px);
-  margin-bottom: 24px;
+/* ---------- Windows ---------- */
+
+.window {
+  margin-bottom: 28px;
+  padding: 3px;
+  background: var(--chrome);
+  box-shadow: var(--raised), 4px 4px 0 rgba(0, 0, 0, 0.35);
 }
 
-.eyebrow {
-  margin: 0 0 6px;
-  font-size: 0.8rem;
+.title-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 22px;
+  padding: 2px 3px 2px 5px;
+  background: linear-gradient(90deg, var(--title), var(--title-end));
+  color: var(--title-text);
+  font-family: var(--font-chrome);
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent);
+  user-select: none;
 }
 
-.lead {
-  font-size: 1.15rem;
-  color: var(--text-muted);
+.title-bar-text {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
-.muted {
-  color: var(--text-muted);
+/* The minimize / maximize / close buttons are decoration only. */
+.title-bar-controls {
+  display: flex;
+  flex: none;
+}
+
+.title-bar-controls span {
+  width: 16px;
+  height: 14px;
+  background-color: var(--chrome);
+  background-repeat: no-repeat;
+  background-position: center;
+  box-shadow: var(--raised);
+}
+
+.title-bar-controls .tb-close {
+  margin-left: 2px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='7' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h2v1H0zM6 0h2v1H6zM1 1h2v1H1zM5 1h2v1H5zM2 2h4v1H2zM3 3h2v1H3zM2 4h4v1H2zM1 5h2v1H1zM5 5h2v1H5zM0 6h2v1H0zM6 6h2v1H6z'/%3E%3C/svg%3E");
+}
+
+.title-bar-controls .tb-max {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h9v9H0zM1 2v6h7V2z'/%3E%3C/svg%3E");
+}
+
+.title-bar-controls .tb-min {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='2'%3E%3Cpath d='M0 0h6v2H0z'/%3E%3C/svg%3E");
+  background-position: 4px 9px;
+}
+
+/* A white "document" area, like Notepad or a browser page */
+.window-body {
+  margin-top: 3px;
+  padding: clamp(18px, 3.5vw, 32px);
+  background: var(--white);
+  box-shadow: var(--sunken);
+}
+
+/* A grey status bar under the document area */
+.status-bar {
+  display: flex;
+  gap: 3px;
+  margin-top: 3px;
+  font-family: var(--font-chrome);
+  font-size: 12px;
+}
+
+.status-bar p {
+  flex: 1;
+  margin: 0;
+  padding: 2px 6px;
+  box-shadow: inset -1px -1px var(--white), inset 1px 1px var(--chrome-shadow);
 }
 
 /* ---------- Project cards ---------- */
@@ -276,41 +443,76 @@ main {
 .project {
   display: flex;
   flex-direction: column;
-  padding: 20px;
-  background: var(--surface-muted);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-}
-
-.project h3 {
-  margin-bottom: 6px;
+  padding: 16px;
+  background: var(--chrome);
+  box-shadow: var(--raised);
 }
 
 .project p {
   flex: 1;
-  font-size: 0.95rem;
-  color: var(--text-muted);
+  font-size: 17px;
 }
 
-.project-link {
-  font-weight: 600;
-  font-size: 0.95rem;
+.project .btn {
+  align-self: flex-start;
 }
 
 .badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   align-self: flex-start;
   margin-bottom: 12px;
-  padding: 2px 10px;
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--text-muted);
-  background: var(--border);
+  padding: 2px 8px;
+  font-family: var(--font-terminal);
+  font-size: 20px;
+  line-height: 1;
+  text-transform: uppercase;
+  background: var(--white);
+  box-shadow: var(--sunken);
 }
 
-.badge-live {
-  color: var(--live);
-  background: var(--live-soft);
+/* A little status LED */
+.badge::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: var(--chrome-shadow);
+  box-shadow: inset -1px -1px rgba(0, 0, 0, 0.4), inset 1px 1px rgba(255, 255, 255, 0.6);
+}
+
+.badge-live::before {
+  background: var(--live);
+}
+
+/* A row of small badges under a project's title */
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.badges .badge {
+  gap: 4px;
+  margin-bottom: 0;
+  padding: 2px 4px 1px;
+  font-size: 17px;
+}
+
+.badges .badge::before {
+  width: 6px;
+  height: 6px;
+}
+
+/* Orange "AI-Assisted" label */
+.badge-ai {
+  color: #000;
+  background: var(--ai);
+}
+
+.badge-ai::before {
+  display: none;
 }
 
 /* ---------- Contact ---------- */
@@ -323,52 +525,335 @@ main {
   list-style: none;
 }
 
-.contact-list a {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 16px 20px;
-  background: var(--surface-muted);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  color: var(--text);
-  font-weight: 600;
-  text-decoration: none;
-  transition: border-color 0.15s, transform 0.15s;
+.contact-list .btn {
+  width: 100%;
+  justify-content: flex-start;
+  padding: 10px 16px;
+  font-size: 15px;
+  font-weight: 700;
 }
 
-.contact-list a:hover {
-  border-color: var(--accent);
-  transform: translateY(-1px);
+.contact-list .btn:active {
+  padding: 11px 15px 9px 17px;
 }
 
-.contact-list span {
-  color: var(--text-muted);
+.contact-list .handle {
+  margin-left: auto;
+  font-family: var(--font-terminal);
+  font-size: 20px;
   font-weight: 400;
 }
 
-/* ---------- Footer ---------- */
+/* ---------- Right-hand column (home page) ---------- */
 
-.site-footer {
-  padding: 8px 16px 32px;
-  text-align: center;
-  font-size: 0.85rem;
+/* <main class="has-sidebar"> holds a .main-column and an <aside class="sidebar"> of widgets.
+   Below 760px the sidebar drops under the main column. */
+.has-sidebar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  gap: 0 28px;
+  align-items: start;
+  align-content: start;
 }
 
-.site-footer p {
-  display: inline-block;
+@media (max-width: 760px) {
+  .has-sidebar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* A small window in the sidebar */
+.widget[hidden] {
+  display: none;
+}
+
+.widget-body {
+  padding: 14px 12px 16px;
+  text-align: center;
+}
+
+.widget-heading {
+  margin: 0 0 12px;
+  font-size: 11px;
+}
+
+.widget-text {
   margin: 0;
-  padding: 10px 18px;
-  border-radius: 999px;
-  background: var(--header-bg);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  font-family: var(--font-chrome);
+  font-size: 14px;
+}
+
+/* ---------- Mini paint (banner-ad.jpg, assets/js/paint.js) ---------- */
+
+/* Sunken frame around the canvas (an inset shadow on the canvas itself would be hidden) */
+.paint-frame {
+  width: max-content;
+  margin: 0 auto 10px;
+  padding: 2px;
+  box-shadow: var(--sunken);
+}
+
+.paint-canvas {
+  display: block;
+  /* A real "wide skyscraper" banner ad: 160 x 600. The drawing grid is 80 x 300,
+     so each pixel you draw is 2 x 2 on screen. */
+  width: 160px;
+  height: 600px;
+  background: #fff;
+  image-rendering: pixelated;
+  touch-action: none; /* drawing with a finger shouldn't scroll the page */
+  cursor: crosshair;
+}
+
+.paint-palette {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.paint-swatch {
+  min-height: 28px;
+  padding: 0;
+  border: 0;
+  box-shadow: var(--sunken);
+  cursor: pointer;
+}
+
+.paint-swatch[aria-pressed="true"] {
+  outline: 2px solid var(--text);
+  outline-offset: 1px;
+}
+
+.paint-tools {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.paint-tools .btn {
+  padding: 0 6px;
+}
+
+/* The selected tool stays pushed in, with the checkered "latched" fill */
+.btn[aria-pressed="true"] {
+  padding: 1px 5px 0 7px;
+  box-shadow: var(--pressed);
+  font-weight: 700;
+  background:
+    repeating-conic-gradient(var(--white) 0% 25%, var(--chrome) 0% 50%) 0 0 / 2px 2px;
+}
+
+/* ---------- Visit counter ---------- */
+
+/* Green LED digits in a sunken black box */
+.odometer {
+  display: inline-block;
+  margin: 8px 4px;
+  vertical-align: middle;
+  padding: 2px 8px;
+  font-family: var(--font-terminal);
+  font-size: 26px;
+  line-height: 1;
+  letter-spacing: 4px;
+  color: #39ff14;
+  background: #000;
+  box-shadow: var(--sunken);
+  text-shadow: 0 0 4px rgba(57, 255, 20, 0.6);
+}
+
+/* ---------- Error dialog (404.html) ---------- */
+
+.dialog {
+  max-width: 480px;
+  margin: 8vh auto 0;
+}
+
+.dialog .window-body {
+  background: var(--chrome);
+  box-shadow: none;
+  padding: 20px 20px 16px;
+}
+
+.dialog-message {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  font-family: var(--font-chrome);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.dialog-message svg {
+  flex: none;
+  width: 40px;
+  height: 40px;
+}
+
+.dialog-message h1 {
+  margin: 0 0 0.6em;
+  font-size: clamp(13px, 1.4vw + 8px, 16px);
+}
+
+.dialog-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.dialog-buttons .btn {
+  min-width: 96px;
+}
+
+.dialog-buttons .btn[hidden] {
+  display: none;
+}
+
+/* ---------- Under construction ---------- */
+
+.construction {
+  margin: 24px 0;
+  padding: 14px 12px;
+  text-align: center;
+  font-family: var(--font-pixel);
+  font-size: clamp(10px, 1.6vw + 4px, 13px);
+  line-height: 1.6;
+  color: #000;
+  background: #ffd800;
+  border: 6px solid transparent;
+  border-image: repeating-linear-gradient(45deg, #000 0 10px, #ffd800 10px 20px) 6;
+}
+
+/* ---------- Blog posts (assets/js/blog.js) ---------- */
+
+.post-list {
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Posts are separated by an etched Win95 groove */
+.post {
+  display: flex;
+  gap: 20px;
+  padding: 20px 0;
+  border-top: 1px solid var(--chrome-shadow);
+  box-shadow: inset 0 1px var(--white);
+}
+
+.post:first-child {
+  padding-top: 0;
+  border-top: 0;
+  box-shadow: none;
+}
+
+.post-cover {
+  flex: none;
+  width: 150px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  padding: 2px;
+  background: var(--chrome);
+  box-shadow: var(--sunken);
+}
+
+.post-text {
+  min-width: 0;
+}
+
+.post-date {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--font-terminal);
+  font-size: 20px;
+  line-height: 1.1;
+  text-transform: uppercase;
   color: var(--text-muted);
 }
 
-.site-footer a {
-  color: inherit;
+/* Post titles can be long, so they use the chrome font rather than the pixel font */
+.post-title {
+  margin: 0 0 0.4em;
+  font-family: var(--font-chrome);
+  font-size: 19px;
+  line-height: 1.3;
+}
+
+.post-title a {
+  color: var(--title);
+  text-decoration: none;
+}
+
+.post-title a:hover {
+  color: var(--link-hover);
+  text-decoration: underline;
+}
+
+.post p {
+  font-size: 17px;
+}
+
+@media (max-width: 520px) {
+  .post {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .post-cover {
+    width: 100%;
+  }
+}
+
+.blog-more {
+  margin-top: 24px;
+}
+
+/* ---------- Footer / taskbar ---------- */
+
+.taskbar {
+  background: var(--chrome);
+  box-shadow: inset 0 1px var(--chrome-light), inset 0 2px var(--white);
+}
+
+.taskbar-inner {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 6px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-family: var(--font-chrome);
+  font-size: 13px;
+}
+
+.taskbar-inner p {
+  margin: 0;
+}
+
+.tray {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.clock {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap);
+  padding: 0 10px;
+  font-family: var(--font-terminal);
+  font-size: 20px;
+  box-shadow: inset -1px -1px var(--white), inset 1px 1px var(--chrome-shadow);
+}
+
+.clock[hidden] {
+  display: none;
 }
 
 /* ---------- Photo carousel (assets/js/carousel.js) ---------- */
@@ -383,8 +868,9 @@ main {
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
-  border-radius: 12px;
-  background: #111;
+  padding: 2px;
+  background: #000;
+  box-shadow: var(--sunken);
 }
 
 .carousel-track::-webkit-scrollbar {
@@ -411,25 +897,29 @@ main {
 
 .carousel-btn {
   position: absolute;
-  top: calc(50% - 15px); /* centre on the photo, not the dots below it */
+  top: calc(50% - 22px); /* centre on the photo, not the dots below it */
   transform: translateY(-50%);
-  width: 42px;
-  height: 42px;
-  padding: 0 0 4px;
+  width: var(--tap);
+  height: var(--tap);
+  padding: 0;
   border: 0;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.85);
-  color: #1d2329;
-  font-size: 28px;
+  background: var(--chrome);
+  box-shadow: var(--raised);
+  color: var(--text);
+  font-family: var(--font-chrome);
+  font-size: 16px;
   line-height: 1;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
   cursor: pointer;
-  transition: background-color 0.15s, transform 0.15s;
 }
 
-.carousel-btn:hover {
-  background: #fff;
-  transform: translateY(-50%) scale(1.06);
+.carousel-btn:active {
+  box-shadow: var(--pressed);
+  padding: 2px 0 0 2px;
+}
+
+.carousel-btn:focus-visible {
+  outline: 1px dotted var(--text);
+  outline-offset: -5px;
 }
 
 .carousel-prev { left: 12px; }
@@ -438,27 +928,32 @@ main {
 .carousel-dots {
   display: flex;
   justify-content: center;
-  gap: 8px;
-  padding-top: 14px;
-  height: 30px;
+  height: var(--tap);
 }
 
+/* Each dot is a full 44px tap target; the visible square is drawn inside it. */
 .carousel-dot {
-  width: 8px;
-  height: 8px;
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
   padding: 0;
   border: 0;
-  border-radius: 999px;
-  background: var(--text-muted);
-  opacity: 0.4;
+  background: none;
   cursor: pointer;
-  transition: width 0.2s, opacity 0.2s, background-color 0.2s;
 }
 
-.carousel-dot[aria-current="true"] {
-  width: 22px;
-  opacity: 1;
-  background: var(--accent);
+.carousel-dot::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  background: var(--chrome);
+  box-shadow: var(--raised);
+}
+
+.carousel-dot[aria-current="true"]::before {
+  background: var(--title);
+  box-shadow: var(--sunken);
 }
 
 @media (prefers-reduced-motion: reduce) {

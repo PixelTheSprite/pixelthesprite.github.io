@@ -29,11 +29,19 @@ if (/YOUR-NAME/i.test(substack)) {
 }
 const feedUrl = substack + '/feed';
 
-const res = await fetch(feedUrl, { headers: { 'User-Agent': 'pixelthesprite-site-builder' } });
-if (!res.ok) {
-  console.error(`Could not fetch ${feedUrl}: HTTP ${res.status}. Keeping the existing posts.json.`);
-  process.exit(1);
+let res;
+try {
+  res = await fetch(feedUrl, {
+    headers: {
+      'User-Agent': 'Mozilla/5.0 (compatible; pixelthesprite-site-builder; +https://pixelthesprite.github.io)',
+      Accept: 'application/rss+xml, application/xml;q=0.9, */*;q=0.8',
+    },
+  });
+} catch (err) {
+  skip(`Could not reach ${feedUrl} (${err.message}).`);
 }
+if (!res.ok) skip(`Could not fetch ${feedUrl}: HTTP ${res.status}.`);
+
 const xml = await res.text();
 
 const posts = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)]
@@ -54,6 +62,7 @@ const posts = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)]
   })
   .filter((post) => post.title);
 
+if (!posts.length) skip(`${feedUrl} returned no posts (possibly a bot-check page).`);
 await writeFile(outFile, JSON.stringify({ substack, updated: new Date().toISOString(), posts }, null, 2) + '\n');
 console.log(`Saved ${posts.length} post(s) from ${feedUrl}`);
 
@@ -85,4 +94,10 @@ function plainText(text) {
 function shorten(text) {
   if (text.length <= EXCERPT_LENGTH) return text;
   return text.slice(0, EXCERPT_LENGTH).replace(/\s+\S*$/, '') + '…';
+}
+
+// Leaves posts.json as-is and exits cleanly, so a Substack outage or block never fails the deploy.
+function skip(reason) {
+  console.log(`::warning title=Substack feed skipped::${reason} Keeping the existing posts.json.`);
+  process.exit(0);
 }
